@@ -1,18 +1,29 @@
 [project]
 name = "semantic-cache"
 version = "0.1.0"
-description = "Production semantic cache for LLM responses — Postgres + pgvector, exact-hash + near-match lookup."
+description = "Cache LLM responses by exact text, then by embedding similarity. In-memory numpy backend by default; Postgres + pgvector optional. Runs offline."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Darrshan Govender", email = "darrshangovender@gmail.com" }]
-keywords = ["llm", "cache", "rag", "pgvector", "embeddings"]
+keywords = ["llm", "cache", "semantic-cache", "embeddings", "pgvector", "numpy"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
 dependencies = [
-    "psycopg[binary]>=3.2",
-    "openai>=1.50.0",
+    "numpy>=1.26",
 ]
 
 [project.optional-dependencies]
+pgvector = ["psycopg[binary]>=3.2"]
+openai = ["openai>=1.50.0"]
+local = ["sentence-transformers>=3.0"]
 dev = [
     "pytest>=8.0",
     "pytest-cov>=4.1",
@@ -21,6 +32,7 @@ dev = [
 
 [project.urls]
 Homepage = "https://github.com/darrshangovender/semantic-cache"
+Repository = "https://github.com/darrshangovender/semantic-cache"
 Issues = "https://github.com/darrshangovender/semantic-cache/issues"
 
 [build-system]
@@ -38,3 +50,9 @@ pythonpath = ["."]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]   # long docstrings and parametrised cases read better unwrapped

@@ -1,0 +1,18 @@
+# Optional: a Postgres with pgvector for the pgvector backend and its integration test.
+#   docker compose up -d
+#   SEMANTIC_CACHE_TEST_DSN=postgresql://cache:cache@localhost:5433/cache pytest tests/test_pgvector_integration.py
+# Not needed for anything else in this repo.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: cache
+      POSTGRES_PASSWORD: cache
+      POSTGRES_DB: cache
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cache -d cache"]
+      interval: 3s
+      timeout: 3s
+      retries: 20

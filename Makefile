@@ -4,13 +4,17 @@ install:
 	pip install -e ".[dev]"
 
 test:
-	pytest tests/ -q
+	pytest tests/
 
 lint:
 	ruff check .
 
+# Offline: threshold sweep (hit rate vs false-hit rate) and lookup latency.
 bench:
-	@echo "No benchmark in this repo."
+	python benchmarks/threshold_sweep.py
+	python benchmarks/threshold_sweep.py --embedder hashing-words
+	python benchmarks/latency.py
 
 clean:
-	rm -rf .pytest_cache **/__pycache__ *.egg-info .ruff_cache
+	rm -rf .pytest_cache .ruff_cache *.egg-info
+	find . -name __pycache__ -type d -prune -exec rm -rf {} +

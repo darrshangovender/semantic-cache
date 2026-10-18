@@ -1,4 +1,5 @@
--- Run this once against your Postgres database before using semantic-cache.
+-- Run once against your Postgres database before using the pgvector backend.
+-- Needs the pgvector extension (>= 0.5 for the HNSW index).
 
 CREATE EXTENSION IF NOT EXISTS vector;
 
@@ -16,6 +17,5 @@ CREATE TABLE IF NOT EXISTS semantic_cache_entries (
     UNIQUE(namespace, prompt_hash)
 );
 
-CREATE INDEX IF NOT EXISTS idx_sc_ns_hash ON semantic_cache_entries (namespace, prompt_hash);
-CREATE INDEX IF NOT EXISTS idx_sc_embedding ON semantic_cache_entries USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100);
-CREATE INDEX IF NOT EXISTS idx_sc_created_at ON semantic_cache_entries (created_at);
+CREATE INDEX IF NOT EXISTS idx_semantic_cache_entries_embedding ON semantic_cache_entries USING hnsw (embedding vector_cosine_ops);
+CREATE INDEX IF NOT EXISTS idx_semantic_cache_entries_created_at ON semantic_cache_entries (created_at);
